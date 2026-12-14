@@ -20,8 +20,6 @@ const generateButton = document.querySelector("[data-generate]");
 let password = "";
 let copyTimer;
 
-// A random whole number from 0 to max - 1, using the browser's secure generator.
-// Values above the last full multiple of max are thrown away, so none is favoured.
 const randomIndex = (max) => {
     const limit = Math.floor(2 ** 32 / max) * max;
     const buffer = new Uint32Array(1);
@@ -45,13 +43,11 @@ const selectedSets = () =>
 const createPassword = (length, sets) => {
     const pool = sets.join("");
 
-    // One character from each chosen type, then the rest from all of them
     const characters = sets.map(pick);
     while (characters.length < length) {
         characters.push(pick(pool));
     }
 
-    // Shuffle, so the first characters don't always follow the same pattern
     for (let i = characters.length - 1; i > 0; i--) {
         const j = randomIndex(i + 1);
         [characters[i], characters[j]] = [characters[j], characters[i]];
@@ -59,7 +55,6 @@ const createPassword = (length, sets) => {
     return characters.join("");
 };
 
-// Strength depends on how many passwords are possible: length x log2(pool size)
 const rateStrength = (length, poolSize) => {
     const bits = length * Math.log2(poolSize);
     if (bits < 50) return { level: 1, label: "Weak" };
@@ -68,7 +63,6 @@ const rateStrength = (length, poolSize) => {
     return { level: 4, label: "Very strong" };
 };
 
-// Numbers and symbols get their own colour, which makes a password easier to read
 const showPassword = () => {
     const characters = [...password].map((character) => {
         const span = document.createElement("span");
@@ -113,7 +107,6 @@ const update = () => {
     strengthText.textContent = label;
 };
 
-// A new password whenever an option changes, or the button is pressed
 form.addEventListener("input", update);
 form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -126,7 +119,6 @@ copyButton.addEventListener("click", async () => {
         await navigator.clipboard.writeText(password);
         copyLabel.textContent = "Copied";
     } catch {
-        // If the browser blocks copying, select the password so it can be copied by hand
         window.getSelection().selectAllChildren(passwordOutput);
         copyLabel.textContent = "Now press copy";
     }
