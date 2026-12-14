@@ -29,7 +29,6 @@ body {
     background: linear-gradient(90deg, var(--blue), var(--navy)) fixed;
 }
 
-/* margin auto centres the app, and still lets a short screen scroll to the top */
 .container {
     width: 100%;
     max-width: 450px;
@@ -53,8 +52,6 @@ h1 {
 .panel + .panel {
     margin-top: 16px;
 }
-
-/* ---------- Password ---------- */
 
 .password {
     display: block;
@@ -150,8 +147,6 @@ button:disabled {
 .copy:hover:not(:disabled) {
     background: var(--violet-edge);
 }
-
-/* ---------- Options ---------- */
 
 .length-row {
     display: flex;
