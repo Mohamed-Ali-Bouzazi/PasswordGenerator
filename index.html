@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1>Password generator</h1>
+
+        <section class="panel">
+            <output class="password" data-password aria-label="Your password"></output>
+
+            <div class="result-row">
+                <div class="strength">
+                    <div class="meter" data-meter aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <p data-strength role="status"></p>
+                </div>
+                <button type="button" class="copy" data-copy>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                        <path d="M5 15V5a1 1 0 0 1 1-1h10"></path>
+                    </svg>
+                    <span data-copy-label>Copy</span>
+                </button>
+            </div>
+        </section>
+
+        <form class="panel" data-form autocomplete="off">
+            <div class="length-row">
+                <label for="length">Length</label>
+                <span data-length-number>16</span>
+            </div>
+            <input type="range" id="length" class="slider" min="8" max="64" value="16">
+
+            <fieldset>
+                <legend>Characters to use</legend>
+                <label class="check"><input type="checkbox" id="uppercase" checked>Uppercase letters<span class="example">A-Z</span></label>
+                <label class="check"><input type="checkbox" id="lowercase" checked>Lowercase letters<span class="example">a-z</span></label>
+                <label class="check"><input type="checkbox" id="numbers" checked>Numbers<span class="example">0-9</span></label>
+                <label class="check"><input type="checkbox" id="symbols">Symbols<span class="example">!@#$</span></label>
+            </fieldset>
+
+            <label class="check"><input type="checkbox" id="lookalikes">Leave out look-alikes<span class="example">0 O o 1 l I |</span></label>
+
+            <button type="submit" class="generate" data-generate>Generate password</button>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
